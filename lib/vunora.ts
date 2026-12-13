@@ -502,8 +502,6 @@ type FieldProxy = {
   about_quote_quote_1?: string
   about_quote_role_1?: string
   about_release_info_1?: string
-  active_branding_icon_1?: string
-  active_branding_tooltip_1?: string
   button_label_1?: string
   card_button_label_1?: string
   card_cards_cloud_images_cloud_providers_aws_drawer_title_1?: string
@@ -512,12 +510,11 @@ type FieldProxy = {
   card_cards_cloud_images_cloud_providers_google_cloud_1?: string
   card_cards_cloud_images_cloud_providers_title_1?: string
   card_cards_cloud_images_generic_cloud_1?: string
-  card_link_label_1?: string
   columns_button_label_1?: string
   columns_button_label_2?: string
   columns_button_label_3?: string
   columns_button_label_4?: string
-  columns_header_header_1?: string
+  columns_objectproperty_header_1?: string
   community_description_1?: string
   community_interests_bugs_description_1?: string
   community_interests_bugs_title_1?: string
@@ -537,11 +534,8 @@ type FieldProxy = {
   community_title_1?: string
   data_table_button_label_1?: string
   data_table_button_label_2?: string
-  data_table_button_label_3?: string
-  data_table_button_label_4?: string
   data_table_input_placeholder_1?: string
   data_table_text_1?: string
-  data_table_text_2?: string
   download_cards_cloud_images_cloud_providers_aws_drawer_title_1?: string
   download_cards_cloud_images_cloud_providers_aws_name_1?: string
   download_cards_cloud_images_cloud_providers_azure_1?: string
@@ -712,6 +706,7 @@ type FieldProxy = {
   home_release_tracker_title_1?: string
   image_alt_1?: string
   link_href_1?: string
+  link_label_1?: string
   nav_aria_label_1?: string
   news_description_1?: string
   news_not_found_description_1?: string
@@ -724,27 +719,11 @@ type FieldProxy = {
   partners_description_1?: string
   partners_founding_partner_1?: string
   partners_title_1?: string
-  quiz_bugs_1?: string
-  quiz_bugs_description_1?: string
-  quiz_chatting_1?: string
-  quiz_chatting_description_1?: string
-  quiz_docs_1?: string
-  quiz_docs_description_1?: string
-  quiz_graphics_1?: string
-  quiz_graphics_description_1?: string
-  quiz_no_selection_1?: string
-  quiz_release_1?: string
-  quiz_release_description_1?: string
-  quiz_sig_1?: string
-  quiz_sig_description_1?: string
-  quiz_web_dev_description_1?: string
-  quiz_webdev_1?: string
   quote_author_1?: string
   quote_quote_1?: string
   quote_role_1?: string
   release_tracker_heading_1?: string
   release_tracker_para_1?: string
-  release_tracker_text_1?: string
   share_bluesky_1?: string
   share_facebook_1?: string
   share_linkedin_1?: string
@@ -762,13 +741,23 @@ type FieldProxy = {
   support_providers_description_1?: string
   support_providers_founding_sponsor_1?: string
   support_providers_title_1?: string
+  tabs_client_cards_cloud_images_title_1?: string
+  tabs_client_cards_container_title_1?: string
+  tabs_client_cards_default_images_title_1?: string
+  tabs_client_cards_live_images_title_1?: string
+  tabs_client_cards_rpi_images_title_1?: string
+  tabs_client_cards_wsl_images_title_1?: string
   tabs_client_select_architecture_1?: string
   text_1?: string
+  text_10?: string
   text_2?: string
   text_3?: string
   text_4?: string
   text_5?: string
   text_6?: string
+  text_7?: string
+  text_8?: string
+  text_9?: string
   version_content_para_1?: string
   version_content_para_1_2?: string
   version_content_text_1?: string
@@ -3823,27 +3812,5 @@ export function vunoraLocale(
 // language (a literal in its code). A language with no row of its own for one
 // reads the default language's row, so an edit there reaches it.
 vunoraFollowDefault.locale = "en"
-vunoraFollowDefault.pages = {"about":["image_alt_1"],"sponsors":["link_href_1"],"shop":["text_1","text_2","text_3","text_4","text_5","text_6"],"download":["columns_button_label_1","columns_button_label_2","columns_button_label_3","columns_header_header_1","columns_button_label_4","data_table_text_1","data_table_button_label_1","data_table_button_label_2","data_table_input_placeholder_1"],"home":["hero_image_alt_1","release_tracker_text_1"]}
+vunoraFollowDefault.pages = {"about":["image_alt_1"],"sponsors":["link_href_1"],"shop":["text_1","text_2","text_7","text_3","text_8","text_4","text_9","text_5","text_10","text_6"],"download":["columns_button_label_1","columns_button_label_2","columns_button_label_3","columns_objectproperty_header_1","columns_button_label_4"]}
 vunoraFollowDefault.blocks = {"9b4f2e7a2007fa14":["nav_aria_label_1"]}
-
-// The site's next-intl words (the "Site text" block), registered for click-to-edit in a preview only.
-const VUNORA_SITE_DICTIONARY_KEY = "4df9706e51bc8a3a"
-let vunoraSiteDictionaryRead = ''
-function vunoraRegisterSiteDictionary(): void {
-  if (!isVunoraPreview() || !API_URL || !WEBSITE_ID) return
-  const url =
-    `${API_URL}/api/vunora/shared-block?websiteId=${encodeURIComponent(WEBSITE_ID)}&key=${encodeURIComponent(VUNORA_SITE_DICTIONARY_KEY)}` + '&locale=' + encodeURIComponent(vunoraLocale(document.documentElement.lang))
-  if (url === vunoraSiteDictionaryRead) return
-  vunoraSiteDictionaryRead = url
-  vunoraReadJson<VunoraSharedBlock>(url).then(
-    (block) => { if (url === vunoraSiteDictionaryRead) __vunoraRegisterSharedFieldMap(block) },
-    () => { if (url === vunoraSiteDictionaryRead) vunoraSiteDictionaryRead = '' },
-  )
-}
-if (typeof window !== 'undefined' && typeof document !== 'undefined') {
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', vunoraRegisterSiteDictionary, { once: true })
-  else vunoraRegisterSiteDictionary()
-  if (isVunoraPreview() && typeof MutationObserver !== 'undefined') {
-    new MutationObserver(vunoraRegisterSiteDictionary).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] })
-  }
-}
