@@ -503,7 +503,6 @@ type FieldProxy = {
   about_quote_role_1?: string
   about_release_info_1?: string
   active_branding_icon_1?: string
-  active_branding_tooltip_1?: string
   button_label_1?: string
   card_button_label_1?: string
   card_cards_cloud_images_cloud_providers_aws_drawer_title_1?: string
@@ -516,7 +515,7 @@ type FieldProxy = {
   columns_button_label_2?: string
   columns_button_label_3?: string
   columns_button_label_4?: string
-  columns_object_header_1?: string
+  columns_header_header_1?: string
   community_description_1?: string
   community_interests_bugs_description_1?: string
   community_interests_bugs_title_1?: string
@@ -720,21 +719,6 @@ type FieldProxy = {
   partners_description_1?: string
   partners_founding_partner_1?: string
   partners_title_1?: string
-  quiz_bugs_1?: string
-  quiz_bugs_description_1?: string
-  quiz_chatting_1?: string
-  quiz_chatting_description_1?: string
-  quiz_docs_1?: string
-  quiz_docs_description_1?: string
-  quiz_graphics_1?: string
-  quiz_graphics_description_1?: string
-  quiz_no_selection_1?: string
-  quiz_release_1?: string
-  quiz_release_description_1?: string
-  quiz_sig_1?: string
-  quiz_sig_description_1?: string
-  quiz_web_dev_description_1?: string
-  quiz_webdev_1?: string
   quote_author_1?: string
   quote_quote_1?: string
   quote_role_1?: string
@@ -757,15 +741,6 @@ type FieldProxy = {
   support_providers_description_1?: string
   support_providers_founding_sponsor_1?: string
   support_providers_title_1?: string
-  tabs_client_cards_cloud_images_title_1?: string
-  tabs_client_cards_container_title_1?: string
-  tabs_client_cards_default_images_title_1?: string
-  tabs_client_cards_default_images_tooltips_button_label_1?: string
-  tabs_client_cards_live_images_title_1?: string
-  tabs_client_cards_rpi_images_title_1?: string
-  tabs_client_cards_visionfive2_images_title_1?: string
-  tabs_client_cards_wsl_images_title_1?: string
-  tabs_client_select_architecture_1?: string
   text_1?: string
   text_2?: string
   text_3?: string
@@ -3826,5 +3801,5 @@ export function vunoraLocale(
 // language (a literal in its code). A language with no row of its own for one
 // reads the default language's row, so an edit there reaches it.
 vunoraFollowDefault.locale = "en"
-vunoraFollowDefault.pages = {"about":["image_alt_1"],"sponsors":["link_href_1"],"shop":["text_1","text_2","text_3","text_4","text_5","text_6"],"download":["columns_button_label_1","columns_button_label_2","columns_button_label_3","columns_object_header_1","columns_button_label_4"]}
+vunoraFollowDefault.pages = {"about":["image_alt_1"],"sponsors":["link_href_1"],"shop":["text_1","text_2","text_3","text_4","text_5","text_6"],"download":["columns_button_label_1","columns_button_label_2","columns_button_label_3","columns_header_header_1","columns_button_label_4"]}
 vunoraFollowDefault.blocks = {"9b4f2e7a2007fa14":["nav_aria_label_1"]}

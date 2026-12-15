@@ -10,11 +10,15 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import brandingSchedule from "@/data/branding-schedule.json";
+import { fetchSharedBlock, useSharedFields, vunoraLocale } from "../lib/vunora";
+import { useLocale } from "next-intl";
 
 /** Default favicon used when no scheduled branding is active. */
 const DEFAULT_FAVICON = "/favicon.png";
 
 const BrandedLogo = () => {
+  const sb = fetchSharedBlock("ee94c71594979f60", { locale: vunoraLocale(useLocale()) });
+  const f = useSharedFields(sb.data);
   const activeBranding = useMemo(() => getActiveBranding(brandingSchedule), []);
 
   /*
@@ -59,7 +63,7 @@ const BrandedLogo = () => {
             className="h-12 w-auto"
           >
             <image
-              href={activeBranding.icon}
+              href={f.active_branding_icon_1 ?? activeBranding.icon}
               x="32"
               y="32"
               width="192"
