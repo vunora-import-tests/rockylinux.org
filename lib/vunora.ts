@@ -502,6 +502,8 @@ type FieldProxy = {
   about_quote_quote_1?: string
   about_quote_role_1?: string
   about_release_info_1?: string
+  active_branding_icon_1?: string
+  active_branding_tooltip_1?: string
   button_label_1?: string
   card_button_label_1?: string
   card_cards_cloud_images_cloud_providers_aws_drawer_title_1?: string
@@ -514,7 +516,7 @@ type FieldProxy = {
   columns_button_label_2?: string
   columns_button_label_3?: string
   columns_button_label_4?: string
-  columns_objectproperty_header_1?: string
+  columns_object_header_1?: string
   community_description_1?: string
   community_interests_bugs_description_1?: string
   community_interests_bugs_title_1?: string
@@ -706,7 +708,6 @@ type FieldProxy = {
   home_release_tracker_title_1?: string
   image_alt_1?: string
   link_href_1?: string
-  link_label_1?: string
   nav_aria_label_1?: string
   news_description_1?: string
   news_not_found_description_1?: string
@@ -719,6 +720,21 @@ type FieldProxy = {
   partners_description_1?: string
   partners_founding_partner_1?: string
   partners_title_1?: string
+  quiz_bugs_1?: string
+  quiz_bugs_description_1?: string
+  quiz_chatting_1?: string
+  quiz_chatting_description_1?: string
+  quiz_docs_1?: string
+  quiz_docs_description_1?: string
+  quiz_graphics_1?: string
+  quiz_graphics_description_1?: string
+  quiz_no_selection_1?: string
+  quiz_release_1?: string
+  quiz_release_description_1?: string
+  quiz_sig_1?: string
+  quiz_sig_description_1?: string
+  quiz_web_dev_description_1?: string
+  quiz_webdev_1?: string
   quote_author_1?: string
   quote_quote_1?: string
   quote_role_1?: string
@@ -744,20 +760,18 @@ type FieldProxy = {
   tabs_client_cards_cloud_images_title_1?: string
   tabs_client_cards_container_title_1?: string
   tabs_client_cards_default_images_title_1?: string
+  tabs_client_cards_default_images_tooltips_button_label_1?: string
   tabs_client_cards_live_images_title_1?: string
   tabs_client_cards_rpi_images_title_1?: string
+  tabs_client_cards_visionfive2_images_title_1?: string
   tabs_client_cards_wsl_images_title_1?: string
   tabs_client_select_architecture_1?: string
   text_1?: string
-  text_10?: string
   text_2?: string
   text_3?: string
   text_4?: string
   text_5?: string
   text_6?: string
-  text_7?: string
-  text_8?: string
-  text_9?: string
   version_content_para_1?: string
   version_content_para_1_2?: string
   version_content_text_1?: string
@@ -3665,7 +3679,7 @@ const VUNORA_HREFLANG_PATTERN: {
   defaultLocale: string
   segments: Record<string, string>
   prefixDefault: boolean
-} = {"locales":["en","af-ZA","ar-SA","ca-ES","cs-CZ","da-DK","de-DE","el-GR","es-ES","fa-IR","fi-FI","fr-FR","he-IL","hi-IN","hu-HU","id-ID","it-IT","ja-JP","ka-GE","ko-KR","nl-NL","no-NO","pl-PL","pt-BR","pt-PT","ro-RO","ru-RU","sr-SP","sv-SE","ta-IN","tr-TR","uk-UA","vi-VN","zh-CN","zh-TW"],"defaultLocale":"en","segments":{"en":"en","af-ZA":"af-za","ar-SA":"ar-sa","ca-ES":"ca-es","cs-CZ":"cs-cz","da-DK":"da-dk","de-DE":"de-de","el-GR":"el-gr","es-ES":"es-es","fa-IR":"fa-ir","fi-FI":"fi-fi","fr-FR":"fr-fr","he-IL":"he-il","hi-IN":"hi-in","hu-HU":"hu-hu","id-ID":"id-id","it-IT":"it-it","ja-JP":"ja-jp","ka-GE":"ka-ge","ko-KR":"ko-kr","nl-NL":"nl-nl","no-NO":"no-no","pl-PL":"pl-pl","pt-BR":"pt-br","pt-PT":"pt-pt","ro-RO":"ro-ro","ru-RU":"ru-ru","sr-SP":"sr-sp","sv-SE":"sv-se","ta-IN":"ta-in","tr-TR":"tr-tr","uk-UA":"uk-ua","vi-VN":"vi-vn","zh-CN":"zh-cn","zh-TW":"zh-tw"},"prefixDefault":true}
+} = {"locales":["en","af-ZA","ar-SA","ca-ES","cs-CZ","da-DK","de-DE","el-GR","es-ES","fa-IR","fi-FI","fr-FR","he-IL","hi-IN","hu-HU","id-ID","it-IT","ja-JP","ka-GE","ko-KR","nl-NL","no-NO","pl-PL","pt-BR","pt-PT","ro-RO","ru-RU","sr-SP","sv-SE","ta-IN","tr-TR","uk-UA","vi-VN","zh-CN","zh-TW"],"defaultLocale":"en","segments":{"en":"en","af-ZA":"af-ZA","ar-SA":"ar-SA","ca-ES":"ca-ES","cs-CZ":"cs-CZ","da-DK":"da-DK","de-DE":"de-DE","el-GR":"el-GR","es-ES":"es-ES","fa-IR":"fa-IR","fi-FI":"fi-FI","fr-FR":"fr-FR","he-IL":"he-IL","hi-IN":"hi-IN","hu-HU":"hu-HU","id-ID":"id-ID","it-IT":"it-IT","ja-JP":"ja-JP","ka-GE":"ka-GE","ko-KR":"ko-KR","nl-NL":"nl-NL","no-NO":"no-NO","pl-PL":"pl-PL","pt-BR":"pt-BR","pt-PT":"pt-PT","ro-RO":"ro-RO","ru-RU":"ru-RU","sr-SP":"sr-SP","sv-SE":"sv-SE","ta-IN":"ta-IN","tr-TR":"tr-TR","uk-UA":"uk-UA","vi-VN":"vi-VN","zh-CN":"zh-CN","zh-TW":"zh-TW"},"prefixDefault":true}
 
 export type VunoraHreflangLink = { hreflang: string; href: string }
 
@@ -3812,5 +3826,5 @@ export function vunoraLocale(
 // language (a literal in its code). A language with no row of its own for one
 // reads the default language's row, so an edit there reaches it.
 vunoraFollowDefault.locale = "en"
-vunoraFollowDefault.pages = {"about":["image_alt_1"],"sponsors":["link_href_1"],"shop":["text_1","text_2","text_7","text_3","text_8","text_4","text_9","text_5","text_10","text_6"],"download":["columns_button_label_1","columns_button_label_2","columns_button_label_3","columns_objectproperty_header_1","columns_button_label_4"]}
+vunoraFollowDefault.pages = {"about":["image_alt_1"],"sponsors":["link_href_1"],"shop":["text_1","text_2","text_3","text_4","text_5","text_6"],"download":["columns_button_label_1","columns_button_label_2","columns_button_label_3","columns_object_header_1","columns_button_label_4"]}
 vunoraFollowDefault.blocks = {"9b4f2e7a2007fa14":["nav_aria_label_1"]}
