@@ -63,7 +63,7 @@ const BrandedLogo = () => {
             className="h-12 w-auto"
           >
             <image
-              href={f.active_branding_icon_1 ?? activeBranding.icon}
+              href={activeBranding.icon}
               x="32"
               y="32"
               width="192"
