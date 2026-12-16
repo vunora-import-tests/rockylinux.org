@@ -502,7 +502,6 @@ type FieldProxy = {
   about_quote_quote_1?: string
   about_quote_role_1?: string
   about_release_info_1?: string
-  active_branding_icon_1?: string
   button_label_1?: string
   card_button_label_1?: string
   card_cards_cloud_images_cloud_providers_aws_drawer_title_1?: string
