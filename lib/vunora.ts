@@ -502,6 +502,8 @@ type FieldProxy = {
   about_quote_quote_1?: string
   about_quote_role_1?: string
   about_release_info_1?: string
+  active_branding_icon_1?: string
+  active_branding_tooltip_1?: string
   button_label_1?: string
   card_button_label_1?: string
   card_cards_cloud_images_cloud_providers_aws_drawer_title_1?: string
@@ -514,7 +516,8 @@ type FieldProxy = {
   columns_button_label_2?: string
   columns_button_label_3?: string
   columns_button_label_4?: string
-  columns_header_header_1?: string
+  columns_unknown_header_1?: string
+  columns_unknown_header_2?: string
   community_description_1?: string
   community_interests_bugs_description_1?: string
   community_interests_bugs_title_1?: string
@@ -3800,5 +3803,5 @@ export function vunoraLocale(
 // language (a literal in its code). A language with no row of its own for one
 // reads the default language's row, so an edit there reaches it.
 vunoraFollowDefault.locale = "en"
-vunoraFollowDefault.pages = {"about":["image_alt_1"],"sponsors":["link_href_1"],"shop":["text_1","text_2","text_3","text_4","text_5","text_6"],"download":["columns_button_label_1","columns_button_label_2","columns_button_label_3","columns_header_header_1","columns_button_label_4"]}
+vunoraFollowDefault.pages = {"about":["image_alt_1"],"sponsors":["link_href_1"],"shop":["text_1","text_2","text_3","text_4","text_5","text_6"],"download":["columns_button_label_1","columns_button_label_2","columns_button_label_3","columns_unknown_header_1","columns_unknown_header_2","columns_button_label_4"]}
 vunoraFollowDefault.blocks = {"9b4f2e7a2007fa14":["nav_aria_label_1"]}
