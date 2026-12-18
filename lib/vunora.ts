@@ -516,6 +516,7 @@ type FieldProxy = {
   columns_button_label_2?: string
   columns_button_label_3?: string
   columns_button_label_4?: string
+  columns_object_header_1?: string
   columns_unknown_header_1?: string
   columns_unknown_header_2?: string
   community_description_1?: string
@@ -753,6 +754,7 @@ type FieldProxy = {
   version_content_para_1_2?: string
   version_content_text_1?: string
   version_content_text_1_2?: string
+  version_content_version_content_para_1_2_1?: string
   version_picker_text_1?: string
   version_picker_text_1_2?: string
   version_picker_text_2?: string
@@ -3803,5 +3805,5 @@ export function vunoraLocale(
 // language (a literal in its code). A language with no row of its own for one
 // reads the default language's row, so an edit there reaches it.
 vunoraFollowDefault.locale = "en"
-vunoraFollowDefault.pages = {"about":["image_alt_1"],"sponsors":["link_href_1"],"shop":["text_1","text_2","text_3","text_4","text_5","text_6"],"download":["columns_button_label_1","columns_button_label_2","columns_button_label_3","columns_unknown_header_1","columns_unknown_header_2","columns_button_label_4"]}
+vunoraFollowDefault.pages = {"about":["image_alt_1"],"sponsors":["link_href_1"],"shop":["text_1","text_2","text_3","text_4","text_5","text_6"],"download":["columns_button_label_1","columns_button_label_2","columns_button_label_3","columns_object_header_1","columns_button_label_4"]}
 vunoraFollowDefault.blocks = {"9b4f2e7a2007fa14":["nav_aria_label_1"]}
