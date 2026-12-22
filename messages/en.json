@@ -81,7 +81,7 @@
         "description": "Rocky Linux is enterprise-ready, providing solid stability with regular updates and a 10-year support lifecycle, all at no cost."
       },
       "communitySupported": {
-        "name": "Community Supported (Walk 22 Dec repo)",
+        "name": "Community Supported",
         "description": "The community, sponsors, and partners have invested with long-term commitments to ensure the project stays with the community."
       },
       "easyMigration": {
