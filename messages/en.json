@@ -86,7 +86,7 @@
       },
       "easyMigration": {
         "name": "Easy Migration",
-        "description": "Migrate from other Enterprise Linux distributions without sweating it. We provide an easy-to-use migration script, free of charge."
+        "description": "Migrate from other Enterprise Linux distributions without sweating it. We provide an easy-to-use migration script, free of charge. (Walk two)"
       }
     },
     "releaseTracker": {
