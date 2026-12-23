@@ -20,6 +20,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { fetchPageClient, useFields, readVunoraVisitorId, vunoraLocale } from "../../../../lib/vunora";
+import { useLocale } from "next-intl";
 
 /**
  * A card's downloads and links, plus the version those downloads belong to
@@ -127,6 +129,8 @@ const versionsFor = (versions: ProcessedVersion[], key: GroupKey) =>
     }));
 
 const TabsClient = ({ architectures, translations }: TabsClientProps) => {
+  const { data: cmsPage } = fetchPageClient("download", { locale: vunoraLocale(useLocale()), visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const availableArchitectures = Object.keys(architectures);
@@ -221,9 +225,7 @@ const TabsClient = ({ architectures, translations }: TabsClientProps) => {
               },
             ]}
             titleTooltipButtonLink="https://docs.rockylinux.org/guides/installation/"
-            titleTooltipButtonLabel={
-              translations.cards.defaultImages.tooltips.buttonLabel
-            }
+            titleTooltipButtonLabel={f.tabs_client_cards_default_images_tooltips_button_label_1 ?? translations.cards.defaultImages.tooltips.buttonLabel}
             versions={defaultVersions}
           />
         ) : null}
