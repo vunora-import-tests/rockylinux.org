@@ -44,6 +44,13 @@ const vunoraUseServerInsertedHtml: ((callback: () => React.ReactNode) => void) |
     ? (__vunoraNextNavigation as unknown as { useServerInsertedHTML?: (callback: () => React.ReactNode) => void })
         .useServerInsertedHTML
     : undefined
+const vunoraInsertedHtmlContext: React.Context<object | null> | undefined =
+  typeof window === 'undefined'
+    ? (__vunoraNextNavigation as unknown as { ServerInsertedHTMLContext?: React.Context<object | null> })
+        .ServerInsertedHTMLContext
+    : undefined
+type VunoraSeedsLeft = { ids: Map<string, boolean>; copies: Map<string, string> }
+const vunoraSeedsLeft = new WeakMap<object, VunoraSeedsLeft>()
 
 function vunoraSeedJson(value: unknown): string {
   return JSON.stringify(value ?? null)
@@ -52,16 +59,51 @@ function vunoraSeedJson(value: unknown): string {
     .replace(/\u2029/g, '\\u2029')
 }
 
+function vunoraSeedKey(json: string): string {
+  let a = 0x811c9dc5
+  let b = 0x9e3779b9
+  for (let i = 0; i < json.length; i++) {
+    const c = json.charCodeAt(i)
+    a = Math.imul(a ^ c, 0x01000193)
+    b = Math.imul(b + c, 0x5bd1e995)
+    b ^= b >>> 13
+  }
+  return (a >>> 0).toString(36) + '-' + (b >>> 0).toString(36) + '-' + json.length.toString(36)
+}
+
 function useVunoraSeedOut(id: string | undefined, value: unknown): void {
   if (!vunoraUseServerInsertedHtml) return
+  const request = vunoraInsertedHtmlContext ? React.useContext(vunoraInsertedHtmlContext) : null
   let sent = false
   vunoraUseServerInsertedHtml(() => {
     if (sent || id === undefined) return null
     sent = true
+    let json = vunoraSeedJson(value)
+    const drew = value !== null && value !== undefined
+    const marks: { 'data-vunora-seed-copy'?: string; 'data-vunora-seed-of'?: string } = {}
+    if (request) {
+      const left: VunoraSeedsLeft = vunoraSeedsLeft.get(request) ?? { ids: new Map<string, boolean>(), copies: new Map<string, string>() }
+      vunoraSeedsLeft.set(request, left)
+      if (left.ids.get(id) || (left.ids.has(id) && !drew)) return null
+      left.ids.set(id, drew)
+      const held = left.copies.get(json)
+      if (!drew) {
+      } else if (held !== undefined) {
+        marks['data-vunora-seed-of'] = held
+        json = 'null'
+      } else {
+        const key = vunoraSeedKey(json)
+        if (Array.from(left.copies.values()).indexOf(key) === -1) {
+          left.copies.set(json, key)
+          marks['data-vunora-seed-copy'] = key
+        }
+      }
+    }
     return React.createElement('script', {
       type: 'application/json',
       'data-vunora-seed': id,
-      dangerouslySetInnerHTML: { __html: vunoraSeedJson(value) },
+      ...marks,
+      dangerouslySetInnerHTML: { __html: json },
     })
   })
 }
@@ -630,6 +672,11 @@ type FieldProxy = {
   feature_one_para_2?: string
   feature_one_production_ready_description_1?: string
   feature_one_production_ready_name_1?: string
+  field_picture_on_the_about_page_1?: string
+  field_picture_on_the_hero_page_1?: string
+  field_picture_on_the_shop_page_1_item_1?: string
+  field_picture_on_the_shop_page_1_item_2?: string
+  field_picture_on_the_shop_page_1_item_3?: string
   footer_disclaimer_1?: string
   footer_footer_1?: string
   footer_nav_licensing_name_1?: string
@@ -744,6 +791,10 @@ type FieldProxy = {
   support_providers_description_1?: string
   support_providers_founding_sponsor_1?: string
   support_providers_title_1?: string
+  tabs_client_cards_default_images_tooltips_boot_1?: string
+  tabs_client_cards_default_images_tooltips_button_label_1?: string
+  tabs_client_cards_default_images_tooltips_dvd_1?: string
+  tabs_client_cards_default_images_tooltips_minimal_1?: string
   text_1?: string
   text_2?: string
   text_3?: string
@@ -837,6 +888,7 @@ function vunoraStoreHook(subscribe: (onChange: () => void) => () => void, versio
 // ── The browser's first render draws what the server drew ────────────────
 const vunoraSeedIds = new WeakMap<object, string>()
 const vunoraSeedValues = new Map<string, unknown>()
+const vunoraSeedCopies = new Map<string, string>()
 
 function vunoraTagSeed(value: unknown, id: string): void {
   if (value !== null && typeof value === 'object') vunoraSeedIds.set(value, id)
@@ -844,12 +896,19 @@ function vunoraTagSeed(value: unknown, id: string): void {
 
 function vunoraSeedFor(id: string): unknown {
   if (typeof window === 'undefined' || typeof document === 'undefined') return undefined
-  if (!vunoraSeedValues.has(id)) {
+  if (vunoraSeedValues.get(id) == null) {
     document.querySelectorAll('script[data-vunora-seed]').forEach((el) => {
       const sid = el.getAttribute('data-vunora-seed')
-      if (!sid || vunoraSeedValues.has(sid)) return
+      const taken = sid ? vunoraSeedValues.get(sid) != null : false
+      const ownKey = el.getAttribute('data-vunora-seed-copy')
+      const namedKey = el.getAttribute('data-vunora-seed-of')
+      if (!sid || (taken && (!ownKey || vunoraSeedCopies.has(ownKey)))) return
+      const json = namedKey ? vunoraSeedCopies.get(namedKey) : el.textContent || ''
+      if (json === undefined) return
       try {
-        const value: unknown = JSON.parse(el.textContent || 'null')
+        const value: unknown = JSON.parse(json)
+        if (ownKey) vunoraSeedCopies.set(ownKey, json)
+        if (taken) return
         vunoraTagSeed(value, sid)
         vunoraSeedValues.set(sid, value)
       } catch {
@@ -857,6 +916,42 @@ function vunoraSeedFor(id: string): unknown {
     })
   }
   return vunoraSeedValues.get(id)
+}
+
+const VUNORA_SEED_WAIT_MS = 300
+const vunoraTagsArrive =
+  typeof window !== 'undefined' &&
+  typeof (__vunoraNextNavigation as unknown as { useServerInsertedHTML?: unknown }).useServerInsertedHTML === 'function'
+let vunoraSeedWait: Promise<void> | null = null
+let vunoraSeedsOverdue = -1
+function vunoraSeedLate(none: boolean): boolean {
+  if (!vunoraTagsArrive || document.readyState !== 'loading') return false
+  const held = vunoraSeedValues.size
+  const answered = !none || (vunoraInflight.size === 0 && vunoraFailures.size === 0)
+  if (answered && vunoraSeedsOverdue === held) return true
+  if (!vunoraSeedWait) {
+    vunoraSeedWait = new Promise<void>((resolve) => {
+      const end = (): void => {
+        observer.disconnect()
+        clearTimeout(timer)
+        document.removeEventListener('readystatechange', look)
+        vunoraSeedWait = null
+        resolve()
+      }
+      const look = (): void => {
+        vunoraSeedFor('') // reads every tag there is
+        if (vunoraSeedValues.size !== held || document.readyState !== 'loading') end()
+      }
+      const observer = new MutationObserver(look)
+      const timer = setTimeout(() => {
+        vunoraSeedsOverdue = held
+        end()
+      }, VUNORA_SEED_WAIT_MS)
+      observer.observe(document, { childList: true, subtree: true, characterData: true })
+      document.addEventListener('readystatechange', look)
+    })
+  }
+  throw vunoraSeedWait
 }
 
 const vunoraNoSubscribe = (): (() => void) => () => {}
@@ -884,13 +979,16 @@ const useVunoraHydrationView: <T>(value: T) => T =
         const hydrating = useVunoraHydrating()
         const instance = typeof vunoraReact18.useId === 'function' ? 'instance|' + vunoraReact18.useId() : undefined
         const id = hydrating && value !== null && typeof value === 'object' ? vunoraSeedIds.get(value as unknown as object) : undefined
+        const none = hydrating && (value === null || value === undefined)
         if (typeof window === 'undefined') {
           useVunoraSeedOut(id, value)
-          useVunoraSeedOut(id === undefined ? undefined : instance, value)
+          useVunoraSeedOut(id === undefined && !none ? undefined : instance, value)
           return id !== undefined && !VUNORA_SEEDS_PAGE ? (null as unknown as T) : value
         }
-        if (id === undefined) return value
-        const seeded = vunoraSeedFor(instance ?? id)
+        const own = id === undefined && !none ? undefined : (instance ?? id)
+        if (own === undefined) return value
+        const seeded = vunoraSeedFor(own)
+        if (seeded === undefined && vunoraSeedLate(none)) return value
         return (seeded === undefined ? null : seeded) as unknown as T
       }
     : function vunoraHydrationViewServer<T>(value: T): T {
@@ -1394,6 +1492,7 @@ export const useVunoraEditScope: (page: VunoraPage | null, sourceFile: string) =
   typeof window === 'undefined'
     ? function serverVunoraEditScope(): void {}
     : function useVunoraEditScopeClient(page: VunoraPage | null, sourceFile: string): void {
+        useVunoraContentStore()
         const editRef = page && page.id ? `pages:${page.id}` : null
         React.useEffect(() => {
           if (!editRef || !sourceFile || !isVunoraPreview()) return
@@ -1870,13 +1969,19 @@ const useDraftSections: (pageId: string | undefined, initial: unknown) => unknow
   return draft === undefined ? initial : draft
 }
 
+const useVunoraSectionsPage: (page: VunoraPage | null) => VunoraPage | null = VUNORA_SEEDS_PAGE
+  ? function vunoraSeededPage(page: VunoraPage | null): VunoraPage | null {
+      return page
+    }
+  : useVunoraHydrationView
+
 export function VunoraSections(props: {
   page: VunoraPage | null
   fields?: FieldProxy
   sections: VunoraSectionMap
   fallback: string[]
 }): React.ReactElement {
-  const live = useLivePreview(props.page)
+  const live = useLivePreview(useVunoraSectionsPage(props.page))
   const pageId = live && live.id !== undefined && live.id !== null ? String(live.id) : undefined
   const list = useDraftSections(pageId, live?.sections)
   const instances = resolveVunoraSections(list, Object.keys(props.sections), props.fallback)
