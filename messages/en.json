@@ -70,7 +70,7 @@
       "title": "Enterprise Linux, the <span>community way.</span>",
       "description": "Rocky Linux is an open-source enterprise operating system designed to be 100% bug-for-bug compatible with Red Hat Enterprise Linux®. Rocky Linux is under intensive development by the community.",
       "migrate": "Migrate",
-      "dpg": "A Registered Digital Public Good"
+      "dpg": "A Registered Digital Public Good, walk two"
     },
     "features": {
       "title": "Rock solid, no matter the use-case.",
@@ -81,7 +81,7 @@
         "description": "Rocky Linux is enterprise-ready, providing solid stability with regular updates and a 10-year support lifecycle, all at no cost."
       },
       "communitySupported": {
-        "name": "Community Supported",
+        "name": "Community Supported, walk two",
         "description": "The community, sponsors, and partners have invested with long-term commitments to ensure the project stays with the community."
       },
       "easyMigration": {
