@@ -86,10 +86,10 @@ const AboutPage = async ({ params }: Props) => {
                 </blockquote>
                 <figcaption className="mt-8 flex gap-x-4">
                   <Image
-                    src={f.image_src_1 ?? '/images/gmk.jpg'}
-                    alt={f.image_alt_1 ?? 'Profile Photo of Gregory Kurtzer'}
+                    src={f.image_src_1 ?? '/images/rocky9.png'}
+                    alt={f.image_alt_1 ?? 'Rocky Linux 9 QA29 image check'}
                     className="mt-1 h-10 w-10 flex-none rounded-full bg-gray-50"
-                    height={200}
+                    height={125}
                     width={200}
                   />
                   <div className="text-sm leading-6">
