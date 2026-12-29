@@ -13,7 +13,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   return {
-    title: "About - Rocky Linux",
+    title: "About Rocky Linux | QA29 editor check",
     description: "It all started with a blog comment.",
     alternates: alternatesForPath(locale, "/about"),
   };
